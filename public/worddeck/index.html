@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="worddeck-app" content="1"><meta name="theme-color" content="#f5f6f0">
+<title>Worddeck — Your English to Sorani flashcards</title>
+<link rel="icon" href="icons/icon32.png"><link rel="stylesheet" href="styles.css">
+</head><body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="Worddeck home"><img src="icons/icon48.png" alt=""><div><strong>worddeck<span>.</span></strong><small>ENGLISH · SORANI</small></div></a>
+    <nav aria-label="Main navigation">
+      <span class="nav-label">WORKSPACE</span>
+      <button class="nav active" data-view="overview"><span class="ico">⌂</span> Overview</button>
+      <button class="nav" data-view="words"><span class="ico">▤</span> My words <span class="nav-count" id="nav-count">0</span></button>
+      <button class="nav" data-view="review"><span class="ico">▱</span> Review cards <span class="nav-count due-count" id="nav-due">0</span></button>
+      <button class="nav" data-view="settings"><span class="ico">⚙</span> Settings</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="extension-card"><div class="tiny-icon">↗</div><strong>Learn while watching</strong><p>Connect Worddeck for clickable Netflix subtitles.</p><button data-view="settings" class="link-button">Set up extension <span>→</span></button></div>
+      <div class="connection"><span id="connection-dot" class="dot"></span><span id="connection-text">Local browser storage</span></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="breadcrumb"><span>My workspace</span><span class="slash">/</span><strong id="breadcrumb">Overview</strong></div><div class="top-actions"><span class="lang"><span>EN</span><span class="lang-arrow">↔</span><span dir="rtl" lang="ckb">کوردی</span></span><button class="primary small" id="new-word">＋ New word</button></div></header>
+    <div id="view" class="view" aria-live="polite"></div>
+    <footer><span>worddeck.</span><span>Built for English learners · ئینگلیزی و کوردی</span></footer>
+  </main>
+</div>
+<dialog id="edit-dialog"><form id="edit-form">
+  <div class="dialog-head"><h2 id="dialog-title">Add a word</h2><button class="icon-button" id="close-dialog" type="button" aria-label="Close">×</button></div>
+  <label for="dialog-word">English word or phrase</label>
+  <div class="input-row"><input id="dialog-word" maxlength="120" required placeholder="e.g. eventually"><button type="button" class="secondary" id="dialog-translate">Translate</button></div>
+  <p id="dialog-status" class="field-status" role="status"></p>
+  <label for="dialog-meaning">Kurdish meaning <span lang="ckb" dir="rtl">مانای کوردی</span></label>
+  <textarea id="dialog-meaning" dir="rtl" lang="ckb" maxlength="500" required rows="3" placeholder="مانای وشەکە"></textarea>
+  <label for="dialog-sentence">Example sentence <span class="muted">Optional</span></label>
+  <input id="dialog-sentence" maxlength="400" placeholder="e.g. Eventually, everything worked out.">
+  <div class="dialog-actions"><button class="secondary" type="button" id="cancel-dialog">Cancel</button><button class="primary" type="submit">Save word</button></div>
+</form></dialog>
+<div id="toast" class="toast" role="status"></div>
+<input type="file" accept=".json,application/json" id="import-file" hidden>
+<script src="core.js"></script><script src="app.js"></script>
+</body></html>

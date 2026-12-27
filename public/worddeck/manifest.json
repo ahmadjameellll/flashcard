@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "Worddeck \u2014 English to Sorani",
+  "version": "1.0.0",
+  "description": "Click English Netflix subtitles, translate into Sorani, and save your own flashcards.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://translation.googleapis.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Worddeck",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.netflix.com/*"
+      ],
+      "js": [
+        "core.js",
+        "netflix.js"
+      ],
+      "run_at": "document_idle",
+      "css": [
+        "netflix.css"
+      ]
+    },
+    {
+      "matches": [
+        "https://ahmadjameellll.github.io/flashcard/worddeck/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
