@@ -1,0 +1,7 @@
+/* Only the subtitle text becomes clickable; the video and player controls are untouched. */
+.player-timedtext-text-container span,
+.player-timedtext span, [data-uia="player-timedtext"] span {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  user-select: text !important;
+}
